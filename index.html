@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIで作る人｜noteアカウント紹介</title>
+<meta name="description" content="noteアカウント「AIで作る人」の紹介ページです。AIと一緒に作ったものと、その作り方を、失敗も含めて発信しています。">
+<link rel="icon" href="images/icon.png">
+<style>
+  :root{
+    --bg:#050a14;
+    --bg-soft:#0a1426;
+    --card:#0e1a30;
+    --card-2:#13223d;
+    --line:rgba(125,200,255,.18);
+    --text:#eef5ff;
+    --muted:#a9bad3;
+    --cyan:#4fd8ff;
+    --cyan-deep:#1aa6e0;
+    --green:#4ee3a8;
+    --pink:#ff8cc6;
+    --amber:#ffc65c;
+    --radius:20px;
+    --max:1120px;
+    --font:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI","Yu Gothic",Meiryo,system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:72px}
+  body{
+    margin:0;font-family:var(--font);color:var(--text);line-height:1.85;
+    background:var(--bg) url("images/bg-pattern.png") center top/1600px auto fixed;
+    -webkit-font-smoothing:antialiased;letter-spacing:.02em;
+  }
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  .wrap{width:min(var(--max),100% - 40px);margin-inline:auto}
+  :focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:8px}
+
+  /* ---------- ヘッダー ---------- */
+  .site-header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(5,10,20,.78);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .site-header .wrap{display:flex;align-items:center;gap:16px;height:62px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800}
+  .brand img{width:36px;height:36px;border-radius:50%}
+  .nav{display:flex;gap:4px;margin-left:auto}
+  .nav a{font-size:.88rem;text-decoration:none;color:var(--muted);padding:6px 12px;border-radius:999px;transition:.2s}
+  .nav a:hover{color:var(--text);background:rgba(79,216,255,.1)}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    font-weight:800;text-decoration:none;border-radius:999px;padding:14px 28px;
+    transition:transform .2s, box-shadow .2s, background .2s;white-space:nowrap;
+  }
+  .btn-primary{background:linear-gradient(135deg,#6ee5ff,#2bb3ee);color:#04121f;box-shadow:0 6px 24px rgba(79,216,255,.35)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 32px rgba(79,216,255,.5)}
+  .btn-ghost{border:1.5px solid var(--line);color:var(--text);background:rgba(255,255,255,.03)}
+  .btn-ghost:hover{border-color:var(--cyan);background:rgba(79,216,255,.08)}
+  .btn-sm{padding:8px 16px;font-size:.85rem}
+  .btn svg{width:18px;height:18px}
+  @media (max-width:760px){ .nav{display:none} .site-header .btn-sm{margin-left:auto} }
+
+  /* ---------- ヒーロー ---------- */
+  .hero{padding:28px 0 72px}
+  .hero-banner{
+    position:relative;border-radius:28px;overflow:hidden;border:1px solid var(--line);
+    aspect-ratio:1280/670;max-height:440px;width:100%;
+    box-shadow:0 30px 80px rgba(0,120,200,.18);
+  }
+  .hero-banner img{width:100%;height:100%;object-fit:cover}
+  .hero-banner::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(5,10,20,.85))}
+  .hero-body{display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:end;margin-top:-64px;position:relative;z-index:2;padding:0 28px}
+  .hero-icon{
+    width:140px;height:140px;border-radius:50%;border:5px solid var(--bg);
+    box-shadow:0 0 0 2px var(--cyan),0 0 40px rgba(79,216,255,.45);background:#000;
+  }
+  .hero-text h1{font-size:clamp(2rem,5vw,3rem);line-height:1.2;margin:0 0 6px;letter-spacing:.04em}
+  .hero-text .handle{color:var(--muted);font-size:.9rem;margin:0}
+  .hero-lead{font-size:clamp(1.05rem,2.4vw,1.3rem);font-weight:700;margin:28px 0 10px;line-height:1.7}
+  .hero-lead mark{background:linear-gradient(transparent 62%,rgba(79,216,255,.38) 62%);color:inherit;padding:0 2px}
+  .hero-sub{color:var(--muted);margin:0 0 26px;max-width:40em}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+  .hero-greet{position:relative;width:170px;align-self:center}
+  .hero-greet img{width:100%;mix-blend-mode:lighten;-webkit-mask-image:radial-gradient(circle at 50% 55%,#000 52%,transparent 72%);mask-image:radial-gradient(circle at 50% 55%,#000 52%,transparent 72%);animation:float 4s ease-in-out infinite}
+  .bubble{
+    position:absolute;top:-6px;left:-70px;background:#fff;color:#0b1a2e;font-weight:800;font-size:.85rem;
+    padding:8px 14px;border-radius:16px;white-space:nowrap;box-shadow:0 6px 20px rgba(0,0,0,.3);
+  }
+  .bubble::after{content:"";position:absolute;right:18px;bottom:-8px;border:8px solid transparent;border-top-color:#fff;border-bottom:0}
+  .ai-badge{
+    display:inline-flex;align-items:center;gap:8px;font-size:.8rem;font-weight:700;color:var(--cyan);
+    border:1px solid rgba(79,216,255,.4);background:rgba(79,216,255,.08);padding:5px 12px;border-radius:999px;margin-bottom:18px;
+  }
+  .ai-badge::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+  .hero-copy{padding:0 28px}
+  @keyframes float{50%{transform:translateY(-8px)}}
+  @media (max-width:860px){
+    .hero-body{grid-template-columns:1fr;justify-items:start;margin-top:-56px;padding:0 8px}
+    .hero-icon{width:110px;height:110px}
+    .hero-greet{display:none}
+    .hero-copy{padding:0 8px}
+  }
+
+  /* ---------- セクション共通 ---------- */
+  section{padding:88px 0}
+  .sec-head{margin-bottom:44px;max-width:640px}
+  .sec-head.center{text-align:center;margin-inline:auto}
+  .eyebrow{font-family:ui-monospace,"SFMono-Regular",Consolas,monospace;font-size:.78rem;letter-spacing:.2em;color:var(--cyan);text-transform:uppercase;display:block;margin-bottom:8px}
+  .eyebrow::before{content:"// "}
+  h2{font-size:clamp(1.6rem,3.6vw,2.2rem);line-height:1.4;margin:0 0 14px}
+  .sec-head p{color:var(--muted);margin:0}
+  .panel{background:linear-gradient(180deg,rgba(14,26,48,.92),rgba(10,20,38,.92));border:1px solid var(--line);border-radius:var(--radius)}
+
+  /* ---------- 3つの特徴 ---------- */
+  .about-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .about-item{padding:26px}
+  .about-item .num{font-family:ui-monospace,Consolas,monospace;color:var(--cyan);font-size:.85rem;font-weight:700}
+  .about-item h3{margin:6px 0 8px;font-size:1.1rem}
+  .about-item p{margin:0;color:var(--muted);font-size:.95rem}
+  @media (max-width:760px){.about-grid{grid-template-columns:1fr}}
+
+  /* ---------- マガジン ---------- */
+  .mag-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  .mag{display:grid;grid-template-columns:120px 1fr;gap:22px;padding:24px;position:relative;overflow:hidden;transition:transform .25s,border-color .25s}
+  .mag:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--c) 60%,transparent)}
+  .mag::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--c)}
+  .mag-art{
+    width:120px;height:120px;border-radius:18px;display:grid;place-items:center;
+    background:radial-gradient(circle at 30% 25%,color-mix(in srgb,var(--c) 40%,transparent),transparent 70%),rgba(255,255,255,.03);
+    border:1px solid color-mix(in srgb,var(--c) 35%,transparent);
+  }
+  .mag-art svg{width:72px;height:72px}
+  .mag .tag{display:inline-block;font-size:.75rem;font-weight:800;color:var(--c);letter-spacing:.1em;font-family:ui-monospace,Consolas,monospace}
+  .mag h3{margin:2px 0 8px;font-size:1.2rem}
+  .mag p{margin:0 0 12px;color:var(--muted);font-size:.93rem}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+  .chips li{font-size:.75rem;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--muted)}
+  .mag.c1{--c:var(--cyan)} .mag.c2{--c:var(--green)} .mag.c3{--c:var(--pink)} .mag.c4{--c:var(--amber)}
+  @media (max-width:860px){.mag-grid{grid-template-columns:1fr}}
+  @media (max-width:480px){.mag{grid-template-columns:1fr}.mag-art{width:88px;height:88px}.mag-art svg{width:54px;height:54px}}
+
+  /* ---------- 注目の記事 ---------- */
+  .featured{position:relative;overflow:hidden;background:linear-gradient(180deg,transparent,rgba(16,34,64,.55) 18%,rgba(16,34,64,.55) 82%,transparent)}
+  .snow{position:absolute;inset:0;pointer-events:none;
+    background-image:radial-gradient(2px 2px at 20px 30px,#fff8,transparent),radial-gradient(1.5px 1.5px at 120px 80px,#fff6,transparent),radial-gradient(2px 2px at 200px 160px,#fff7,transparent),radial-gradient(1px 1px at 60px 200px,#fff9,transparent);
+    background-size:240px 240px;animation:snow 18s linear infinite;opacity:.6}
+  @keyframes snow{to{background-position:60px 240px}}
+  .board{
+    display:inline-flex;align-items:center;gap:14px;flex-wrap:wrap;background:#06080d;border:2px solid #2a3344;border-radius:12px;
+    padding:10px 16px;font-family:ui-monospace,Consolas,monospace;margin-bottom:18px;box-shadow:inset 0 0 20px rgba(0,0,0,.8)
+  }
+  .board .kind{color:#ff5d5d;font-weight:700}
+  .board .time{color:var(--amber);font-weight:700;letter-spacing:.08em}
+  .board .dest{color:#7dff9b}
+  .board .status{color:var(--amber);animation:blink 1.4s steps(2) infinite}
+  @keyframes blink{50%{opacity:.25}}
+  .feat-card{display:grid;grid-template-columns:1.25fr 1fr;gap:0;overflow:hidden;position:relative;z-index:1}
+  .feat-media{position:relative;background:#000;border-right:1px solid var(--line)}
+  .feat-media .main{aspect-ratio:16/9;width:100%;object-fit:cover;transition:opacity .3s}
+  .feat-media .cap{position:absolute;left:14px;top:14px;background:rgba(5,10,20,.8);border:1px solid var(--line);padding:4px 12px;border-radius:999px;font-size:.78rem;font-weight:700}
+  .thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:12px;background:var(--bg-soft)}
+  .thumbs button{padding:0;border:2px solid transparent;border-radius:10px;overflow:hidden;cursor:pointer;background:none;opacity:.6;transition:.2s}
+  .thumbs button img{aspect-ratio:16/9;object-fit:cover;width:100%}
+  .thumbs button[aria-pressed="true"],.thumbs button:hover{opacity:1;border-color:var(--cyan)}
+  .feat-body{padding:32px}
+  .feat-body .label{display:inline-block;background:var(--amber);color:#1f1300;font-weight:800;font-size:.75rem;padding:3px 10px;border-radius:6px;margin-bottom:10px}
+  .feat-body h3{font-size:clamp(1.35rem,2.6vw,1.7rem);line-height:1.45;margin:0 0 12px}
+  .feat-body > p{color:var(--muted);margin:0 0 18px}
+  .spec{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0 0 22px;font-size:.92rem}
+  .spec dt{color:var(--cyan);font-weight:700}
+  .spec dd{margin:0}
+  .jobs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px;position:relative;z-index:1}
+  .job{padding:18px;display:flex;gap:14px;align-items:flex-start}
+  .job .ico{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:1.3rem;background:rgba(255,255,255,.06);border:1px solid var(--line)}
+  .job h4{margin:0 0 2px;font-size:1rem}
+  .job p{margin:0;font-size:.85rem;color:var(--muted);line-height:1.65}
+  @media (max-width:900px){.feat-card{grid-template-columns:1fr}.feat-media{border-right:0;border-bottom:1px solid var(--line)}.jobs{grid-template-columns:1fr}}
+
+  /* 失敗談 */
+  .oops{margin-top:28px;display:grid;grid-template-columns:200px 1fr;gap:28px;align-items:center;padding:28px;position:relative;z-index:1;
+    border:1.5px dashed rgba(255,198,92,.45);background:linear-gradient(135deg,rgba(255,198,92,.06),rgba(14,26,48,.92) 50%)}
+  .oops-robot img{mix-blend-mode:lighten;-webkit-mask-image:radial-gradient(circle,#000 50%,transparent 70%);mask-image:radial-gradient(circle,#000 50%,transparent 70%);animation:shake 3.5s ease-in-out infinite}
+  @keyframes shake{0%,86%,100%{transform:rotate(0)}89%{transform:rotate(-4deg)}92%{transform:rotate(4deg)}95%{transform:rotate(-2deg)}}
+  .oops h3{margin:0 0 6px;font-size:1.25rem}
+  .oops h3 span{color:var(--amber)}
+  .oops > div > p{margin:0 0 16px;color:var(--muted);font-size:.93rem}
+  .fixlist{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+  .fixlist li{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;font-size:.9rem}
+  .fixlist .before,.fixlist .after{padding:10px 14px;border-radius:12px}
+  .fixlist .before{background:rgba(255,93,93,.1);border:1px solid rgba(255,93,93,.3)}
+  .fixlist .after{background:rgba(78,227,168,.1);border:1px solid rgba(78,227,168,.3)}
+  .fixlist small{display:block;font-size:.7rem;font-weight:800;letter-spacing:.08em;opacity:.8}
+  .fixlist .arrow{color:var(--muted);font-weight:800}
+  @media (max-width:640px){.oops{grid-template-columns:1fr;text-align:left}.oops-robot{width:140px;margin:0 auto}.fixlist li{grid-template-columns:1fr}.fixlist .arrow{transform:rotate(90deg);justify-self:center;line-height:1}}
+
+  /* ---------- 大切にしていること ---------- */
+  .values{display:grid;grid-template-columns:1fr 280px;gap:36px;align-items:center}
+  .value-list{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:0;padding:0;list-style:none}
+  .value{padding:24px;position:relative}
+  .value .vi{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;margin-bottom:12px;background:linear-gradient(135deg,rgba(79,216,255,.25),rgba(79,216,255,.05));border:1px solid rgba(79,216,255,.35)}
+  .value .vi svg{width:24px;height:24px;stroke:var(--cyan)}
+  .value h3{margin:0 0 6px;font-size:1.08rem}
+  .value p{margin:0;color:var(--muted);font-size:.92rem}
+  .values-robot{text-align:center}
+  .values-robot img{mix-blend-mode:lighten;-webkit-mask-image:radial-gradient(circle,#000 50%,transparent 70%);mask-image:radial-gradient(circle,#000 50%,transparent 70%);animation:float 4.5s ease-in-out infinite}
+  .values-robot p{font-weight:800;margin:0;color:var(--cyan)}
+  @media (max-width:900px){.values{grid-template-columns:1fr}.values-robot{order:-1;width:180px;margin:0 auto}}
+  @media (max-width:560px){.value-list{grid-template-columns:1fr}}
+
+  /* ---------- CTA ---------- */
+  .cta{padding:56px 32px;text-align:center;position:relative;overflow:hidden;
+    background:radial-gradient(ellipse at 50% 0%,rgba(79,216,255,.22),transparent 60%),linear-gradient(180deg,var(--card-2),var(--card));}
+  .cta img.icon{width:84px;height:84px;border-radius:50%;margin:0 auto 16px;box-shadow:0 0 0 2px var(--cyan),0 0 30px rgba(79,216,255,.4)}
+  .cta h2{margin-bottom:8px}
+  .cta p{color:var(--muted);margin:0 auto 26px;max-width:34em}
+  .cta .url{display:block;margin-top:14px;font-family:ui-monospace,Consolas,monospace;font-size:.85rem;color:var(--muted);word-break:break-all}
+
+  /* ---------- フッター ---------- */
+  footer{padding:40px 0 56px;border-top:1px solid var(--line);margin-top:40px;font-size:.88rem;color:var(--muted)}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+  .made-with{display:inline-flex;align-items:center;gap:10px;background:rgba(79,216,255,.07);border:1px solid rgba(79,216,255,.3);padding:10px 16px;border-radius:14px;color:var(--text)}
+  .made-with strong{color:var(--cyan)}
+
+  /* ---------- スクロール表示 ---------- */
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.is-in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="images/icon.png" alt="">AIで作る人</a>
+    <nav class="nav" aria-label="ページ内メニュー">
+      <a href="#about">どんなアカウント？</a>
+      <a href="#magazines">マガジン</a>
+      <a href="#featured">注目の記事</a>
+      <a href="#values">大切にしていること</a>
+    </nav>
+    <a class="btn btn-primary btn-sm" href="https://note.com/aidetukuru_2026" target="_blank" rel="noopener">noteで見る</a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- ===== トップ ===== -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div class="hero-banner">
+        <img src="images/header.jpg" alt="「AIで作る人」のヘッダー画像。ノートパソコンに向かう白いロボットのイラスト">
+      </div>
+      <div class="hero-body">
+        <img class="hero-icon" src="images/icon.png" alt="「AIで作る人」のアイコン">
+        <div class="hero-text">
+          <h1 id="hero-title">AIで作る人</h1>
+          <p class="handle">note.com/aidetukuru_2026</p>
+        </div>
+        <div class="hero-greet" aria-hidden="true">
+          <span class="bubble">はじめまして！</span>
+          <img src="images/robot-wave.png" alt="">
+        </div>
+      </div>
+      <div class="hero-copy">
+        <p class="hero-lead">AIと一緒に作ったものと、<mark>その作り方</mark>を発信しています。</p>
+        <p class="hero-sub">ゲームやツール、マンガ、小説まで。AIを使っていることは隠さず、うまくいかなかったところや直し方もそのまま記事にしています。「AIって何ができるの？」と気になっている方に、気軽に読んでいただけたらうれしいです。</p>
+        <span class="ai-badge">このページはAIを使って作りました</span>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://note.com/aidetukuru_2026" target="_blank" rel="noopener">
+            noteで記事を読む
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="#magazines">マガジンを見る</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== どんなアカウント？ ===== -->
+  <section id="about" aria-labelledby="about-title" style="padding-top:24px">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">About</span>
+        <h2 id="about-title">どんなアカウント？</h2>
+        <p>ひとことで言うと「AIとのものづくり記録帳」です。完成品だけでなく、途中の様子もお見せしています。</p>
+      </div>
+      <div class="about-grid">
+        <article class="about-item panel reveal">
+          <span class="num">01 / 作る</span>
+          <h3>AIと一緒に、実際に作る</h3>
+          <p>話を聞くだけではなく、ゲームやツール、物語を本当に作ってみます。</p>
+        </article>
+        <article class="about-item panel reveal">
+          <span class="num">02 / 見せる</span>
+          <h3>作り方をまるごと公開</h3>
+          <p>どんなふうにAIに頼んだのか、どこで手を入れたのかを順番に紹介します。</p>
+        </article>
+        <article class="about-item panel reveal">
+          <span class="num">03 / 伝える</span>
+          <h3>はじめての方にもわかる言葉で</h3>
+          <p>専門用語はなるべく使わず、使うときはかみくだいて説明します。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== マガジン ===== -->
+  <section id="magazines" aria-labelledby="mag-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Magazines</span>
+        <h2 id="mag-title">4つのマガジン</h2>
+        <p>記事はテーマごとに4つのマガジンにまとめています。気になるものからどうぞ。</p>
+      </div>
+      <div class="mag-grid">
+        <article class="mag panel c1 reveal">
+          <div class="mag-art" aria-hidden="true">
+            <svg viewBox="0 0 72 72" fill="none" stroke="#4fd8ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="8" y="22" width="56" height="32" rx="14"/>
+              <path d="M22 32v12M16 38h12"/>
+              <circle cx="48" cy="34" r="2.5" fill="#4fd8ff"/><circle cx="54" cy="40" r="2.5" fill="#4fd8ff"/>
+              <path d="M36 22v-8h10" opacity=".6"/>
+            </svg>
+          </div>
+          <div>
+            <span class="tag">MAGAZINE 01</span>
+            <h3>AIで作ってみた</h3>
+            <p>AIでゲームやツールを作り、その過程を記録していきます。うまくいった方法も、つまずいたところも残しています。</p>
+            <ul class="chips"><li>ゲーム</li><li>ツール</li><li>制作の記録</li></ul>
+          </div>
+        </article>
+        <article class="mag panel c2 reveal">
+          <div class="mag-art" aria-hidden="true">
+            <svg viewBox="0 0 72 72" fill="none" stroke="#4ee3a8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="10" y="14" width="52" height="40" rx="8"/>
+              <path d="M22 28l6 6-6 6M34 40h14"/>
+              <path d="M54 6l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#4ee3a8"/>
+              <path d="M24 62h24" opacity=".7"/>
+            </svg>
+          </div>
+          <div>
+            <span class="tag">MAGAZINE 02</span>
+            <h3>AIスキル紹介</h3>
+            <p>AIに覚えさせて使える「スキル」を紹介します。どんなことができるのか、どう使うのかを、はじめての方にもわかるように説明します。</p>
+            <ul class="chips"><li>スキル</li><li>使い方</li><li>実際に使ってみた</li></ul>
+          </div>
+        </article>
+        <article class="mag panel c3 reveal">
+          <div class="mag-art" aria-hidden="true">
+            <svg viewBox="0 0 72 72" fill="none" stroke="#ff8cc6" stroke-width="3" stroke-linejoin="round">
+              <rect x="10" y="10" width="52" height="52" rx="6"/>
+              <path d="M10 34h26M36 10v52M36 44h26"/>
+              <path d="M44 20c4 0 10 2 10 6s-6 6-10 6l-4 4 1-5c-2-1-3-3-3-5 0-4 2-6 6-6z" fill="#ff8cc622"/>
+              <circle cx="22" cy="48" r="5"/>
+            </svg>
+          </div>
+          <div>
+            <span class="tag">MAGAZINE 03</span>
+            <h3>AIと作るマンガ</h3>
+            <p>AIと一緒に作ったオリジナルマンガをお届けします。キャラクターもお話も、ここだけのものです。</p>
+            <ul class="chips"><li>オリジナル</li><li>マンガ</li></ul>
+          </div>
+        </article>
+        <article class="mag panel c4 reveal">
+          <div class="mag-art" aria-hidden="true">
+            <svg viewBox="0 0 72 72" fill="none" stroke="#ffc65c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 16h18a6 6 0 0 1 6 6v36a5 5 0 0 0-5-5H12zM60 16H42a6 6 0 0 0-6 6v36a5 5 0 0 1 5-5h19z"/>
+              <path d="M18 26h10M18 33h10M44 26h10M44 33h8" opacity=".7"/>
+            </svg>
+          </div>
+          <div>
+            <span class="tag">MAGAZINE 04</span>
+            <h3>AIと書く小説</h3>
+            <p>AIと一緒に書くオリジナル小説です。アイデア出しから文章づくりまで、AIと相談しながら進めています。</p>
+            <ul class="chips"><li>オリジナル</li><li>小説</li></ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 注目の記事 ===== -->
+  <section id="featured" class="featured" aria-labelledby="feat-title">
+    <div class="snow" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Featured</span>
+        <div class="board" aria-hidden="true">
+          <span class="kind">第1弾</span><span class="time">07:00</span><span class="dest">みなと台駅 行き</span><span class="status">まもなく発車</span>
+        </div>
+        <h2 id="feat-title">注目の記事</h2>
+        <p>「AIで作ってみた」マガジンの第1弾。駅員になって、雪の朝ラッシュを乗り切るゲームを作りました。</p>
+      </div>
+
+      <article class="feat-card panel reveal">
+        <div class="feat-media">
+          <img class="main" id="feat-main" src="images/ekiin-1.jpg" alt="駅員シミュレーターのゲーム画面。雪の中のみなと台駅のホームと電車、右側に発車案内" width="1920" height="1080">
+          <span class="cap" id="feat-cap">ホーム全体</span>
+          <div class="thumbs" role="group" aria-label="ゲーム画面を切りかえる">
+            <button type="button" aria-pressed="true" data-src="images/ekiin-1.jpg" data-cap="ホーム全体" data-alt="駅員シミュレーターのゲーム画面。雪の中のみなと台駅のホームと電車、右側に発車案内"><img src="images/ekiin-1.jpg" alt="ホーム全体"></button>
+            <button type="button" aria-pressed="false" data-src="images/ekiin-3.jpg" data-cap="接近放送" data-alt="接近放送の画面。発車標を見て、番線・種別・行先などを選んで放送文を完成させる"><img src="images/ekiin-3.jpg" alt="接近放送"></button>
+            <button type="button" aria-pressed="false" data-src="images/ekiin-5.jpg" data-cap="改札対応" data-alt="改札対応の画面。ICカードの残額と運賃表を見て、不足額をお客さまに案内する"><img src="images/ekiin-5.jpg" alt="改札対応"></button>
+            <button type="button" aria-pressed="false" data-src="images/ekiin-6.jpg" data-cap="忘れ物の届け出" data-alt="忘れ物の届け出の画面。届けられたぬいぐるみの品名・色・拾った場所を台帳に記録する"><img src="images/ekiin-6.jpg" alt="忘れ物の届け出"></button>
+          </div>
+        </div>
+        <div class="feat-body">
+          <span class="label">AIで作ってみた ／ 第1弾</span>
+          <h3>AIで駅員シミュレーター作ってみた</h3>
+          <p>架空の「みなと台駅」を舞台に、駅員として雪の朝ラッシュを乗り切る3Dゲームです。電車の遅れが出るなか、次々に入ってくる仕事をこなしていきます。</p>
+          <dl class="spec">
+            <dt>舞台</dt><dd>架空の駅「みなと台駅」</dd>
+            <dt>時間</dt><dd>雪の日の朝ラッシュ（7:00〜8:00）</dd>
+            <dt>作り方</dt><dd>Claude Code と一緒に制作</dd>
+          </dl>
+          <a class="btn btn-primary" href="https://note.com/aidetukuru_2026" target="_blank" rel="noopener">
+            noteで記事を読む
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <div class="jobs">
+        <div class="job panel reveal"><span class="ico" aria-hidden="true">📢</span><div><h4>接近放送</h4><p>発車標を見て、番線や行先を選び、正しい放送文を完成させます。</p></div></div>
+        <div class="job panel reveal"><span class="ico" aria-hidden="true">🎫</span><div><h4>改札対応</h4><p>残額が足りないお客さまや、停車駅を聞かれたときに案内します。</p></div></div>
+        <div class="job panel reveal"><span class="ico" aria-hidden="true">🧸</span><div><h4>忘れ物の届け出</h4><p>届いた物の品名・色・場所を、遺失物台帳に記録します。</p></div></div>
+      </div>
+
+      <div class="oops panel reveal">
+        <div class="oops-robot"><img src="images/robot-surprised.png" alt="エラーに驚くロボットのイラスト"></div>
+        <div>
+          <h3>うまくいかなかったところも、<span>記事にしています</span></h3>
+          <p>AIに頼めば一発で完成、とはいきませんでした。出てきた失敗と、それをClaude Codeと一緒に直していった過程も、そのまま紹介しています。</p>
+          <ul class="fixlist">
+            <li><span class="before"><small>失敗</small>人が物にめり込む</span><span class="arrow" aria-hidden="true">→</span><span class="after"><small>直した</small>人がぶつからずに歩けるように</span></li>
+            <li><span class="before"><small>失敗</small>駅や町がしょぼい</span><span class="arrow" aria-hidden="true">→</span><span class="after"><small>直した</small>建物や駅を作りこんで雰囲気アップ</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 大切にしていること ===== -->
+  <section id="values" aria-labelledby="values-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Policy</span>
+        <h2 id="values-title">このアカウントで大切にしていること</h2>
+        <p>読んでくださる方に安心して楽しんでもらえるよう、4つのことを決めています。</p>
+      </div>
+      <div class="values">
+        <ul class="value-list">
+          <li class="value panel reveal">
+            <div class="vi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div>
+            <h3>AIを使っていることを隠さない</h3>
+            <p>どこでAIを使ったのかを、はっきり書くようにしています。</p>
+          </li>
+          <li class="value panel reveal">
+            <div class="vi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10M4 18h6"/><path d="m16 16 2 2 4-4"/></svg></div>
+            <h3>作り方まで見せる</h3>
+            <p>完成品だけでなく、手順や工夫したところも一緒にお伝えします。</p>
+          </li>
+          <li class="value panel reveal">
+            <div class="vi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17h.01"/></svg></div>
+            <h3>失敗も正直に</h3>
+            <p>うまくいかなかったことも、次に作る人のヒントになると考えています。</p>
+          </li>
+          <li class="value panel reveal">
+            <div class="vi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9z"/></svg></div>
+            <h3>大げさに言わない</h3>
+            <p>できること・できないことを、等身大のことばで紹介します。</p>
+          </li>
+        </ul>
+        <div class="values-robot reveal">
+          <img src="images/robot-thumbsup.png" alt="グッドサインをするロボットのイラスト">
+          <p>楽しく、正直に作っていきます！</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== noteへ ===== -->
+  <section aria-labelledby="cta-title" style="padding-top:24px">
+    <div class="wrap">
+      <div class="cta panel reveal">
+        <img class="icon" src="images/icon.png" alt="">
+        <h2 id="cta-title">続きはnoteで読めます</h2>
+        <p>新しい作品や作り方の記事は、noteで公開しています。フォローしていただけると、更新があったときにお知らせが届きます。</p>
+        <a class="btn btn-primary" href="https://note.com/aidetukuru_2026" target="_blank" rel="noopener">
+          「AIで作る人」のnoteを開く
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+        </a>
+        <span class="url">https://note.com/aidetukuru_2026</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="made-with">🤖 このページは<strong>AIを使って作りました</strong>（Claude Code）</span>
+    <span>© AIで作る人</span>
+  </div>
+</footer>
+
+<script>
+  // ゲーム画面の切りかえ
+  const main = document.getElementById('feat-main');
+  const cap = document.getElementById('feat-cap');
+  document.querySelectorAll('.thumbs button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.thumbs button').forEach(b => b.setAttribute('aria-pressed', 'false'));
+      btn.setAttribute('aria-pressed', 'true');
+      main.style.opacity = 0;
+      setTimeout(() => {
+        main.src = btn.dataset.src;
+        main.alt = btn.dataset.alt;
+        cap.textContent = btn.dataset.cap;
+        main.style.opacity = 1;
+      }, 180);
+    });
+  });
+
+  // スクロールでふわっと表示
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
+  }, { threshold: .12 }) : null;
+  document.querySelectorAll('.reveal').forEach(el => io ? io.observe(el) : el.classList.add('is-in'));
+</script>
+</body>
+</html>
